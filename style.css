@@ -1,0 +1,194 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #fff0f5, #f3e5f5);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #4a4a4a;
+    overflow: hidden;
+    position: relative;
+}
+
+.heart-bg {
+    position: absolute;
+    font-size: 24px;
+    color: rgba(255, 182, 193, 0.6);
+    animation: floatUp 6s linear infinite;
+    z-index: 0;
+    bottom: -50px;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+}
+
+.container {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 35px;
+    border-radius: 24px;
+    box-shadow: 0 12px 40px rgba(255, 182, 193, 0.3);
+    text-align: center;
+    max-width: 450px;
+    width: 90%;
+    transition: all 0.5s ease;
+    z-index: 10;
+    border: 2px solid #f8bbd0;
+}
+
+h1 { color: #d81b60; margin-bottom: 20px; font-size: 26px; }
+p { margin-bottom: 20px; line-height: 1.6; font-size: 16px; color: #6a1b9a; }
+.hidden { display: none !important; }
+
+/* 1-бет элементтері */
+.gift-img { width: 130px; margin-bottom: 15px; animation: bounce 2s infinite; }
+input[type="date"] {
+    padding: 14px;
+    border: 2px solid #f48fb1;
+    border-radius: 12px;
+    font-size: 16px;
+    width: 100%;
+    margin-bottom: 15px;
+    outline: none;
+    text-align: center;
+    color: #880e4f;
+    background-color: #fff9fa;
+}
+
+button {
+    background: linear-gradient(45deg, #ec407a, #ab47bc);
+    color: white;
+    border: none;
+    padding: 14px 25px;
+    font-size: 16px;
+    border-radius: 12px;
+    cursor: pointer;
+    width: 100%;
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(236, 64, 122, 0.3);
+}
+
+.error { color: #e91e63; font-size: 15px; margin-bottom: 15px; font-weight: bold; display: none; }
+
+/* Галерея */
+.gallery { display: flex; flex-direction: column; gap: 15px; align-items: center; margin: 20px 0; }
+.polaroid {
+    background: white;
+    padding: 10px 10px 25px 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    transform: rotate(-3deg);
+    border: 1px solid #ddd;
+    width: 80%;
+}
+.polaroid img { width: 100%; height: 200px; object-fit: cover; }
+
+/* ТОРТТЫҢ НЕГІЗГІ ДИЗАЙНЫ */
+.cake-container {
+    position: relative;
+    width: 260px;
+    height: 260px;
+    margin: 25px auto;
+    perspective: 1000px; /* 3D эффект үшін */
+}
+
+.cake-pic-style { 
+    width: 100%; 
+    height: 140px; 
+    position: absolute; 
+    bottom: 0; 
+    transition: transform 1s ease, bottom 1s ease, width 1s ease, height 1s ease;
+    transform-style: preserve-3d;
+}
+
+.cake-base { width: 100%; height: 100%; background: #ffffff; border: 2px solid #e0e0e0; border-radius: 15px 15px 10px 10px; box-shadow: 0 8px 15px rgba(0,0,0,0.1); position: absolute; bottom: 0; z-index: 1; }
+
+/* Шоколад ағындылары */
+.chocolate-drips { width: 100%; height: 40px; position: absolute; top: 0; z-index: 3; pointer-events: none; }
+.drip { background: #4e342e; position: absolute; border-radius: 0 0 10px 10px; }
+.d1 { width: 100%; height: 15px; top: 0; }
+.d2 { width: 15px; height: 35px; left: 30px; }
+.d3 { width: 18px; height: 45px; left: 80px; }
+.d4 { width: 14px; height: 38px; right: 50px; }
+.d5 { width: 16px; height: 30px; right: 100px; }
+
+/* Үстіндегі ақ крем және жидектер */
+.cream-top { width: 100%; height: 25px; background: #fff8f8; border-radius: 15px 15px 0 0; position: absolute; top: -10px; z-index: 2; box-shadow: 0 4px 5px rgba(0,0,0,0.05); transition: height 1s ease; }
+.berry { width: 18px; height: 18px; background: #ff1744; border-radius: 50% 50% 40% 40%; position: absolute; top: -8px; box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+.b1 { left: 20px; } .b2 { left: 80px; } .b3 { right: 80px; } .b4 { right: 20px; }
+
+/* ШАМДАР БӨЛІМІ */
+.candle-group { position: absolute; width: 100%; height: 80px; bottom: 130px; left: 0; z-index: 4; transition: transform 0.8s ease, opacity 0.5s; }
+.candle { position: absolute; width: 10px; height: 50px; bottom: 0; border-radius: 3px 3px 0 0; }
+.c1 { left: 40px; background: linear-gradient(to bottom, #cbdff5 50%, #4fc3f7 50%); }
+.c2 { left: 80px; background: linear-gradient(to bottom, #fcdbd9 50%, #ff8a80 50%); }
+.c3 { left: 125px; background: linear-gradient(to bottom, #fff5cc 50%, #ffd54f 50%); }
+.c4 { right: 80px; background: linear-gradient(to bottom, #dbfae3 50%, #81c784 50%); }
+.c5 { right: 40px; background: linear-gradient(to bottom, #f0defa 50%, #ba68c8 50%); }
+
+.flame { position: absolute; top: -15px; left: 50%; transform: translateX(-50%); width: 12px; height: 18px; background: #ffb703; border-radius: 50% 50% 20% 20%; animation: flicker 0.1s infinite alternate; box-shadow: 0 0 10px #ffb703; }
+.smoke { position: absolute; top: -25px; left: 50%; transform: translateX(-50%); width: 8px; height: 0px; background: rgba(150, 150, 150, 0.5); border-radius: 50%; filter: blur(2px); opacity: 0; }
+
+@keyframes smokeRise {
+    0% { height: 5px; opacity: 0.8; transform: translateX(-50%) translateY(0) scale(1); }
+    100% { height: 35px; opacity: 0; transform: translateX(-30%) translateY(-30px) scale(1.5); filter: blur(5px); }
+}
+
+/* Шамдардың ұшып кетуі */
+.candles-fly-away { transform: translateY(-500px) scale(0.5); opacity: 0; }
+
+/* 🎬 ЖАҢА КАДРЛАРДЫҢ СТИЛЬДЕРІ (АНИМАЦИЯЛАР) */
+
+/* Кадр 1: Үстінен көріну (Еңкейіп жақындау) */
+.cake-view-top {
+    transform: rotateX(55deg) scale(1.3);
+    bottom: 20px;
+}
+
+/* Кадр 2: Экранға қарай ұшып келе жатуы (Бірақ әлі жабысқан жоқ, ортада үлкейіп келеді) */
+.cake-flying-close {
+    transform: rotateX(0deg) scale(3.5);
+    bottom: 50px;
+    opacity: 0.9;
+}
+
+/* Кадр 3: Экранға бырт етіп толықтай жабысып жоғалуы */
+.cake-splat-final {
+    transform: scale(10);
+    opacity: 0;
+    transition: transform 0.2s ease-in, opacity 0.2s;
+}
+
+/* КРЕМ ЖАБЫСҚАН ФИНАЛДЫҚ ЭКРАН */
+#cream-screen { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #fff5f7; z-index: 9999; display: flex; flex-direction: column; justify-content: center; align-items: center; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; gap: 20px; }
+.splat { position: absolute; background: #fff8f8; border-radius: 50%; opacity: 0.95; filter: blur(1px); box-shadow: inset -5px -5px 0px #f48fb1; z-index: 1; }
+.splat-center { width: 90%; height: 90%; top: 5%; left: 5%; border-radius: 45% 55% 48% 52% / 50% 45% 55% 50%; }
+.splat-1 { width: 30%; height: 25%; top: -5%; left: 15%; background: #4e342e; box-shadow: none; }
+.splat-2 { width: 35%; height: 25%; bottom: 5%; right: 10%; }
+.splat-3 { width: 25%; height: 20%; top: 40%; right: -5%; background: #ff1744; box-shadow: none; }
+
+.final-text { color: #d81b60; font-size: 36px; font-weight: bold; text-shadow: 2px 2px 4px rgba(0,0,0,0.1); z-index: 10000; text-align: center; animation: popIn 0.5s ease-out; }
+
+/* 📸 ЕҢ СОҢЫНДАҒЫ ФОТО ОРНЫ */
+.final-photo-card {
+    background: white;
+    padding: 10px 10px 20px 10px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    transform: rotate(2deg);
+    width: 240px;
+    z-index: 10000;
+    animation: popIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.3s backwards;
+}
+.final-photo-card img { width: 100%; height: 220px; object-fit: cover; border-radius: 4px; }
+.final-photo-text { font-family: 'Courier New', Courier, monospace; font-weight: bold; text-align: center; margin-top: 8px; font-size: 14px; color: #444; }
+
+.mic-indicator { font-weight: bold; color: #ec407a; margin-top: 10px; font-size: 14px; }
+@keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+@keyframes flicker { 0% { transform: translateX(-50%) scale(1); } 100% { transform: translateX(-50%) scale(1.15); } }
+@keyframes popIn { 0% { transform: scale(0); } 100% { transform: scale(1); } }

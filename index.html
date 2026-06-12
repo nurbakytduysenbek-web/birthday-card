@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Туған күніңмен!</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="hearts-container"></div>
+
+    <div id="page1" class="container">
+        <img id="gift-image" src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=200&auto=format&fit=crop&q=60" alt="Сыйлық" class="gift-img">
+        <h1 id="page1-title">Сәлем! Бүгін қандай күн? 🥰</h1>
+        <p id="page1-text">Өзіңіздің туған күніңізді енгізіп, "Ашу" батырмасын басыңыз:</p>
+        
+        <input type="date" id="birthdate">
+        <div id="error-msg" class="error"></div>
+        <button id="btn-open" onclick="checkDate()">Ашу ✨</button>
+    </div>
+
+    <div id="page2" class="container hidden">
+        <h1 id="page2-title">Туған Күніңмен! 🎉🎂</h1>
+        <p id="congratulation-text">Сені бүгінгі ерекше мерейтойыңмен шын жүректен құттықтаймын! Әр күнің бақытқа, күлкіге толсын. Саған әлемдегі ең сұлу сезімдер мен сарқылмас қуаныш тілеймін! ✨</p>
+        
+        <div class="gallery" id="photo-gallery">
+            <div class="polaroid" id="photo-card-1">
+                <img id="user-photo-1" src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=400&auto=format&fit=crop" alt="Естелік 1">
+                <div class="polaroid-text" id="photo-desc-1">Ең тәтті сәттер 💖</div>
+            </div>
+        </div>
+
+        <button id="btn-next" onclick="goToCakePage()">Жалғасы бар... ➡️</button>
+    </div>
+
+    <div id="page3" class="container hidden">
+        <h1 id="page3-title">Алдымен Тілек тілеп Шамды үрле! 🌬️</h1>
+        <p id="page3-instruction">Телефонды жақындатып, микрофонға <strong>" қатты"</strong> үрлеңіз!</p>
+        
+        <div class="cake-container" id="main-cake">
+            <div class="candle-group" id="candles-pack">
+                <div class="candle c1"><div class="flame"></div><div class="smoke" id="s1"></div></div>
+                <div class="candle c2"><div class="flame"></div><div class="smoke" id="s2"></div></div>
+                <div class="candle c3"><div class="flame"></div><div class="smoke" id="s3"></div></div>
+                <div class="candle c4"><div class="flame"></div><div class="smoke" id="s4"></div></div>
+                <div class="candle c5"><div class="flame"></div><div class="smoke" id="s5"></div></div>
+            </div>
+            <div class="cake-pic-style">
+                <div class="cream-top">
+                    <div class="berry b1"></div>
+                    <div class="berry b2"></div>
+                    <div class="berry b3"></div>
+                    <div class="berry b4"></div>
+                </div>
+                <div class="chocolate-drips">
+                    <div class="drip d1"></div>
+                    <div class="drip d2"></div>
+                    <div class="drip d3"></div>
+                    <div class="drip d4"></div>
+                    <div class="drip d5"></div>
+                </div>
+                <div class="cake-base"></div>
+            </div>
+        </div>
+
+        <div class="mic-indicator" id="mic-status">Микрофонға рұқсат беріңіз...</div>
+    </div>
+
+    <div id="cream-screen">
+        <div class="splat splat-center"></div>
+        <div class="splat splat-1"></div>
+        <div class="splat splat-2"></div>
+        <div class="splat splat-3"></div>
+        <div class="final-text" id="final-greeting">Туған күніңмен құттықтаймын! 🎉🎂</div>
+    </div>
+
+    <audio id="bg-music" loop>
+        <source src="happy birthday to you.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
